@@ -5,6 +5,32 @@ Built incrementally on top of the original **BlueTodo 1.3.5** (by andrew, open-s
 
 ---
 
+## [v1.9.1] - 2026-12-07
+
+### 中文
+- **桌面宿主去误报加固（无功能变更）**：
+  - 移除 `src/NativeMethods.cs` 中对 `ntdll.dll`（`RtlGetVersion`）的 P/Invoke 调用，改为通过标准 `.NET` `Microsoft.Win32.Registry` 只读读取 `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\CurrentBuildNumber`（`>= 22000` 判定 Win11），消除未签名程序调用底层 `ntdll` 触发的杀软启发式误报。
+  - 新增 `src/AssemblyInfo.cs` 补全程序集元信息（`AssemblyTitle` / `AssemblyProduct: BlueTodo Monitor`、`AssemblyVersion` / `AssemblyFileVersion: 1.9.0.0`、`Copyright`）并同步 `src/app.manifest`。
+  - 生成并嵌入 6 尺寸原生应用图标 `src/app.ico`（`16/32/48/64/128/256`），在编译命令中通过 `/win32icon` 嵌入 `BlueTodo.exe`。
+  - 新增 `src/build.bat` 开源一键编译脚本，支持使用 Windows 自带 `.NET Framework 4.x` `csc.exe` 零依赖重编 `app/BlueTodo.exe`。
+- **安全校验信息**：
+  - `BlueTodo.exe` 大小：`142,336` bytes（`139.0 KB`）
+  - `SHA-256`：`EAA9B18DBA83EFA9912A887C76031C978CE27407B186ED22958FABBB7CAE993E`
+  - VirusTotal 扫描报告（67/69 安全引擎通过）：https://www.virustotal.com/gui/file/eaa9b18dba83efa9912a887c76031c978ce27407b186ed22958fabbb7cae993e
+
+### English
+- **Desktop Host False-Positive Hardening (No Behavioral Changes)**:
+  - Removed the `ntdll.dll` (`RtlGetVersion`) P/Invoke call from `src/NativeMethods.cs` and replaced it with standard `.NET` `Microsoft.Win32.Registry` read-only lookup of `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\CurrentBuildNumber` (`>= 22000` for Windows 11) to eliminate heuristic antivirus false positives.
+  - Added `src/AssemblyInfo.cs` with complete assembly metadata (`AssemblyTitle` / `AssemblyProduct: BlueTodo Monitor`, `AssemblyVersion` / `AssemblyFileVersion: 1.9.0.0`, `Copyright`) and aligned `src/app.manifest`.
+  - Generated and embedded a 6-size native application icon (`src/app.ico`: `16/32/48/64/128/256`) into `BlueTodo.exe` via `/win32icon`.
+  - Added `src/build.bat` so open-source users can inspect the source and rebuild `app/BlueTodo.exe` locally in one click with built-in `.NET Framework 4.x` `csc.exe`.
+- **Checksums & Verification**:
+  - `BlueTodo.exe` Size: `142,336` bytes (`139.0 KB`)
+  - `SHA-256`: `EAA9B18DBA83EFA9912A887C76031C978CE27407B186ED22958FABBB7CAE993E`
+  - VirusTotal Report (67/69 clean): https://www.virustotal.com/gui/file/eaa9b18dba83efa9912a887c76031c978ce27407b186ed22958fabbb7cae993e
+
+---
+
 ## [v1.9.0] - 2026-12-03
 
 ### 中文

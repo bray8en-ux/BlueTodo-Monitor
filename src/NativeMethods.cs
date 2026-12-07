@@ -1,5 +1,6 @@
 using System;
 using System.Runtime.InteropServices;
+using Microsoft.Win32;
 
 namespace BlueTodo
 {
@@ -48,26 +49,6 @@ namespace BlueTodo
             public POINT ptMinTrackSize;
             public POINT ptMaxTrackSize;
         }
-
-        [StructLayout(LayoutKind.Sequential)]
-        public struct OSVERSIONINFOEX
-        {
-            public int dwOSVersionInfoSize;
-            public int dwMajorVersion;
-            public int dwMinorVersion;
-            public int dwBuildNumber;
-            public int dwPlatformId;
-            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)]
-            public string szCSDVersion;
-            public ushort wServicePackMajor;
-            public ushort wServicePackMinor;
-            public ushort wSuiteMask;
-            public byte wProductType;
-            public byte wReserved;
-        }
-
-        [DllImport("ntdll.dll")]
-        public static extern int RtlGetVersion(ref OSVERSIONINFOEX lpVersionInformation);
 
         [DllImport("gdi32.dll")]
         public static extern IntPtr CreateRoundRectRgn(int nLeftRect, int nTopRect, int nRightRect, int nBottomRect, int nWidthEllipse, int nHeightEllipse);
@@ -151,11 +132,20 @@ namespace BlueTodo
         {
             try
             {
-                OSVERSIONINFOEX info = new OSVERSIONINFOEX();
-                info.dwOSVersionInfoSize = Marshal.SizeOf(typeof(OSVERSIONINFOEX));
-                if (RtlGetVersion(ref info) == 0)
+                using (RegistryKey key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion", false))
                 {
-                    return info.dwMajorVersion > 10 || (info.dwMajorVersion == 10 && info.dwBuildNumber >= 22000);
+                    if (key != null)
+                    {
+                        object buildObj = key.GetValue("CurrentBuildNumber");
+                        if (buildObj != null)
+                        {
+                            int build;
+                            if (int.TryParse(buildObj.ToString().Trim(), out build))
+                            {
+                                return build >= 22000;
+                            }
+                        }
+                    }
                 }
             }
             catch

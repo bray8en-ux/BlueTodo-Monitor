@@ -25,12 +25,17 @@ if (-not (Test-Path $origBackup) -and (Test-Path $outExe)) {
 }
 
 $sources = @(
+    (Join-Path $PSScriptRoot 'AssemblyInfo.cs'),
     (Join-Path $PSScriptRoot 'NativeMethods.cs'),
     (Join-Path $PSScriptRoot 'StorageHelper.cs'),
     (Join-Path $PSScriptRoot 'WidgetForm.cs'),
     (Join-Path $PSScriptRoot 'Program.cs')
 )
 $manifest = Join-Path $PSScriptRoot 'app.manifest'
+$icon = Join-Path $PSScriptRoot 'app.ico'
+if (-not (Test-Path $icon)) {
+    throw "app.ico not found at $icon"
+}
 
 $args = @(
     '/nologo',
@@ -39,6 +44,7 @@ $args = @(
     '/optimize+',
     '/utf8output',
     "/win32manifest:$manifest",
+    "/win32icon:$icon",
     "/out:$outExe",
     '/r:System.dll',
     '/r:System.Core.dll',

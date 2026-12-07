@@ -71,7 +71,7 @@
 
 ### 快速开始（Releases 下载运行）
 
-1. 在下方版本表格中下载对应绿色压缩包（推荐最新版 `BlueTodo-Monitor-v1.9.0.zip`）；
+1. 在下方版本表格中下载对应绿色压缩包（推荐最新版 `BlueTodo-Monitor-v1.9.1.zip`）；
 2. 解压到任意固定目录；
 3. 双击运行 `BlueTodo.exe`（需 Windows 10/11 及系统自带 Microsoft Edge WebView2 Runtime）；
 4. 首次打开会弹出 **3 步新手教程**（右上角可直接切换中文 / English）；平时保持锁定即可勾选、打卡与拖动窗口边缘自由缩放，点击右上角 **解锁编辑** 或按 `Ctrl+Alt+L` 即可自由编辑，在 **设置** 中可随时切换 6 款皮肤与「上下分栏 / 双页切换」。
@@ -80,7 +80,8 @@
 
 | 版本 | 定位说明 | 核心功能摘要 | Release 详情 | 绿色包直接下载 |
 |---|---|---|---|---|
-| **v1.9.0** | **最新推荐** | **专注模式 + 40%–95% 自定义透明度** + **待办分支进度直览与展开** + **Win10 原生圆角 & `unslop` 视觉精修** | [查看说明](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/tag/v1.9.0) | [BlueTodo-Monitor-v1.9.0.zip](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/download/v1.9.0/BlueTodo-Monitor-v1.9.0.zip) |
+| **v1.9.1** | **最新推荐（防误报加固）** | **移除 `ntdll` 调用防杀软误报** + **补全 `AssemblyInfo` 元数据与 6 尺寸原生图标** + **新增 `src/build.bat` 一键自编译**（含 v1.9.0 全部功能） | [查看说明](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/tag/v1.9.1) | [BlueTodo-Monitor-v1.9.1.zip](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/download/v1.9.1/BlueTodo-Monitor-v1.9.1.zip) |
+| **v1.9.0** | 专注透明版 | **专注模式 + 40%–95% 自定义透明度** + **待办分支进度直览与展开** + **Win10 原生圆角 & `unslop` 视觉精修** | [查看说明](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/tag/v1.9.0) | [BlueTodo-Monitor-v1.9.0.zip](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/download/v1.9.0/BlueTodo-Monitor-v1.9.0.zip) |
 | **v1.8.0** | 皮肤与自由缩放版 | **6 款渐变皮肤（含极夜暗黑）** + **板块独立钉选至横栏（收纳直接打卡）** + **上下分栏拖拽分割条** + **开源 C# 宿主四边四角自由缩放 & DPI V2** | [查看说明](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/tag/v1.8.0) | [BlueTodo-Monitor-v1.8.0.zip](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/download/v1.8.0/BlueTodo-Monitor-v1.8.0.zip) |
 | **v1.7.0** | 经典分栏版 | **双布局重构**（上下分栏默认 + 双页切换可选）+ 监控区 **去套娃极简重构**、统一 `+ 新建 ▾` / `···` 菜单与四档字号对齐（中英双语） | [查看说明](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/tag/v1.7.0) | [BlueTodo-Monitor-v1.7.0.zip](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/download/v1.7.0/BlueTodo-Monitor-v1.7.0.zip) |
 | **v1.6.0** | 经典双语版 | 全界面 **中英双语版本**（系统语言自动检测 + 设置/引导页一键切换 + 双语预设模板与更新摘要） | [查看说明](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/tag/v1.6.0) | [BlueTodo-Monitor-v1.6.0.zip](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/download/v1.6.0/BlueTodo-Monitor-v1.6.0.zip) |
@@ -89,7 +90,16 @@
 | **v1.4.0** | 初版精简版 | 专注推特每日输出计数 + 项目开发天数追踪，适合只需要极简界面的用户 | [查看说明](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/tag/v1.4.0) | [BlueTodo-Monitor-v1.4.0.zip](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/download/v1.4.0/BlueTodo-Monitor-v1.4.0.zip) |
 
 - 📦 [查看全部历史版本](https://github.com/bray8en-ux/BlueTodo-Monitor/releases) · 📝 [完整更新日志 (CHANGELOG.md)](CHANGELOG.md)
-- ⚠️ **升级 / 回退提示**：从旧版本升级至 `v1.9.0` 解压覆盖程序目录即可（自动保留并无损迁移本地 `todos.json`）；跨版本回退前请先备份本地 `todos.json`。
+- ⚠️ **升级 / 回退提示**：从旧版本升级至 `v1.9.1` 解压覆盖程序目录即可（自动保留并无损迁移本地 `todos.json`）；跨版本回退前请先备份本地 `todos.json`。
+
+#### 安全校验与杀软误报说明
+
+由于个人开源项目未使用昂贵的商业 EV 代码签名证书，部分第三方杀毒软件的启发式引擎可能对未签名可执行文件提示预警。**v1.9.1** 已针对桌面宿主完成防误报加固（移除 `ntdll.dll` 调用、补全程序集版本信息与原生图标）：
+
+- **可执行文件**：`app/BlueTodo.exe`（`139 KB` / `142,336` bytes）
+- **SHA-256 校验值**：`EAA9B18DBA83EFA9912A887C76031C978CE27407B186ED22958FABBB7CAE993E`
+- **VirusTotal 公开扫描报告（67/69 安全引擎通过）**：[查看 VirusTotal 报告](https://www.virustotal.com/gui/file/eaa9b18dba83efa9912a887c76031c978ce27407b186ed22958fabbb7cae993e)
+- **本机一键从源码重编（零外部依赖）**：压缩包与仓库均附带完整 C# 源码（`src/`），如需自行审查后在本地重新编译 `BlueTodo.exe`，直接双击或运行 `src\build.bat` 即可通过系统自带 `.NET Framework 4.x` (`csc.exe`) 完成编译并校验 SHA-256。
 
 ---
 
@@ -131,14 +141,15 @@ Incremental open-source edition built upon the original **BlueTodo 1.3.5** with 
 
 ### Quick Start & Downloads
 
-1. Download the latest portable archive from the table below (`BlueTodo-Monitor-v1.9.0.zip` recommended).
+1. Download the latest portable archive from the table below (`BlueTodo-Monitor-v1.9.1.zip` recommended).
 2. Extract it into any permanent folder.
 3. Run `BlueTodo.exe` (Windows 10/11 + Microsoft Edge WebView2 Runtime).
 4. On first launch, use the **3-step Quick Tutorial** (`中文 / EN` toggle in the top-right corner). Keep **Locked** to check tasks, tap counters, and freely resize any window edge/corner; click **Unlock** / press `Ctrl+Alt+L` to edit, and switch themes, Focus Mode, or Split/Tabbed layouts anytime in **Settings**.
 
 | Release | Notes | Highlights | Release Page | Direct Download |
 |---|---|---|---|---|
-| **v1.9.0** | **Recommended** | **Focus Mode + 40%–95% Live Opacity Slider**, **Direct Subtask Branch Expansion**, **Win10 Native Rounded Corners & `unslop` UI Polish** | [Release v1.9.0](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/tag/v1.9.0) | [BlueTodo-Monitor-v1.9.0.zip](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/download/v1.9.0/BlueTodo-Monitor-v1.9.0.zip) |
+| **v1.9.1** | **Recommended (Hardened)** | **Removed `ntdll` P/Invoke to avoid AV false positives**, **Added `AssemblyInfo` metadata & 6-size native icon**, **Added `src/build.bat` local rebuild script** (includes all v1.9.0 features) | [Release v1.9.1](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/tag/v1.9.1) | [BlueTodo-Monitor-v1.9.1.zip](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/download/v1.9.1/BlueTodo-Monitor-v1.9.1.zip) |
+| **v1.9.0** | Focus & Opacity | **Focus Mode + 40%–95% Live Opacity Slider**, **Direct Subtask Branch Expansion**, **Win10 Native Rounded Corners & `unslop` UI Polish** | [Release v1.9.0](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/tag/v1.9.0) | [BlueTodo-Monitor-v1.9.0.zip](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/download/v1.9.0/BlueTodo-Monitor-v1.9.0.zip) |
 | **v1.8.0** | Themes & Resize | **6 Gradient Themes (incl. Midnight Dark)**, **Compact Bar Section Pinning**, **Draggable Split Divider** & **Open-Source C# Host (8-Dir Free Resize + HiDPI V2)** | [Release v1.8.0](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/tag/v1.8.0) | [BlueTodo-Monitor-v1.8.0.zip](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/download/v1.8.0/BlueTodo-Monitor-v1.8.0.zip) |
 | **v1.7.0** | Dual-Layout Edition | **Dual-Layout Refactor** (Split default + Tabbed view), **Flat Monitor Slimming**, unified **+ New ▾** / **···** menus & aligned 4-tier typography | [Release v1.7.0](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/tag/v1.7.0) | [BlueTodo-Monitor-v1.7.0.zip](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/download/v1.7.0/BlueTodo-Monitor-v1.7.0.zip) |
 | **v1.6.0** | Bilingual Edition | Full **Bilingual UI (EN / ZH)** with OS auto-detection, live Settings/Onboarding language switch, bilingual presets & release notes | [Release v1.6.0](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/tag/v1.6.0) | [BlueTodo-Monitor-v1.6.0.zip](https://github.com/bray8en-ux/BlueTodo-Monitor/releases/download/v1.6.0/BlueTodo-Monitor-v1.6.0.zip) |
@@ -148,6 +159,15 @@ Incremental open-source edition built upon the original **BlueTodo 1.3.5** with 
 
 - 📦 [All Releases](https://github.com/bray8en-ux/BlueTodo-Monitor/releases) · 📝 [Full Changelog (CHANGELOG.md)](CHANGELOG.md)
 - ⚠️ **Upgrade Tip**: Extract the new archive over your existing folder—your local `todos.json` and `images/` will be preserved and migrated losslessly. Always back up `todos.json` before downgrading.
+
+#### Security Checksums & Antivirus False-Positive Notice
+
+Because this open-source project does not purchase a commercial EV code-signing certificate, some heuristic antivirus scanners may flag unsigned executables. **v1.9.1** hardens the C# host (removed `ntdll.dll` P/Invoke, added complete `AssemblyInfo` metadata and native multi-size icon):
+
+- **Executable**: `app/BlueTodo.exe` (`139 KB` / `142,336` bytes)
+- **SHA-256**: `EAA9B18DBA83EFA9912A887C76031C978CE27407B186ED22958FABBB7CAE993E`
+- **VirusTotal Scan (67/69 clean)**: [View VirusTotal Report](https://www.virustotal.com/gui/file/eaa9b18dba83efa9912a887c76031c978ce27407b186ed22958fabbb7cae993e)
+- **Local One-Click Source Rebuild**: Both the repository and release zip include the full C# source under `src/`. Run `src\build.bat` to rebuild `app/BlueTodo.exe` locally using Windows built-in `.NET Framework 4.x` (`csc.exe`) with zero third-party dependencies.
 
 ---
 
@@ -163,8 +183,11 @@ BlueTodo/
 │   ├── WidgetForm.cs                     # Borderless 8-dir resize, Win10 rounded corners, opacity, hotkey & tray
 │   ├── StorageHelper.cs                  # todos.json atomic save, window.ini & image management
 │   ├── NativeMethods.cs                  # Win32 P/Invoke (WM_NCHITTEST, WM_GETMINMAXINFO, CreateRoundRectRgn, DPI)
+│   ├── AssemblyInfo.cs                   # Assembly title, product, version (1.9.0.0) & MIT copyright
+│   ├── app.ico                           # Multi-size native application icon (16..256px)
 │   ├── app.manifest                      # Per-Monitor V2 DPI awareness manifest
-│   └── build.ps1                         # One-click csc.exe build script -> app/BlueTodo.exe
+│   ├── build.bat                         # One-click local csc.exe build script -> app/BlueTodo.exe
+│   └── build.ps1                         # PowerShell csc.exe build script -> app/BlueTodo.exe
 ├── app/
 │   ├── BlueTodo.exe                      # Compiled Windows WinForms + WebView2 desktop host
 │   ├── Microsoft.Web.WebView2.*.dll      # WebView2 runtime dependencies
@@ -187,5 +210,5 @@ BlueTodo/
 
 ### 调试与编译 / Debugging & Building
 1. **Desktop Frontend**：编辑 `app/web/` 下的文件后重启 `app/BlueTodo.exe` 即可生效 / Edit files under `app/web/` and relaunch `app/BlueTodo.exe`.
-2. **Rebuild Host (`BlueTodo.exe`)**：运行 `powershell -ExecutionPolicy Bypass -File src/build.ps1` 即可重新编译 `app/BlueTodo.exe` / Run `powershell -ExecutionPolicy Bypass -File src/build.ps1` to rebuild `app/BlueTodo.exe`.
+2. **Rebuild Host (`BlueTodo.exe`)**：双击或运行 `src\build.bat`（或 `powershell -ExecutionPolicy Bypass -File src/build.ps1`）即可重新编译 `app/BlueTodo.exe` / Run `src\build.bat` (or `powershell -ExecutionPolicy Bypass -File src/build.ps1`) to rebuild `app/BlueTodo.exe`.
 3. **Browser Preview**：静态服务器打开 `app/web/index.html`（无宿主时自动使用 `localStorage['bluetodo.state.v1']`，支持 `?demo=1&lang=en` / `?demo=1&lang=zh`）/ Serve `app/web/index.html` via any HTTP server (`?demo=1&lang=en` or `?demo=1&lang=zh`).
